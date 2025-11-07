@@ -35,6 +35,10 @@ public class LibroService {
      * @return Libro
      */
     public Libro crearLibro(LibroDTO libroDTO) {
+        if (libroDTO.getTitulo() == null || libroDTO.getTitulo().isBlank())
+            throw new IllegalArgumentException("El título no puede estar vacío");
+        if (libroDTO.getPaginas() == null || libroDTO.getPaginas() < 1)
+            throw new IllegalArgumentException("El libro debe tener al menos 1 página");
         Libro libro = new Libro(null, libroDTO.getTitulo(), libroDTO.getAutor(), libroDTO.getPaginas());
         return libroRepository.save(libro);
     }
