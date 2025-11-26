@@ -1,15 +1,13 @@
 package com.scalian.ArquitecturaSpringBoot.model.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class PersonaDTO {
     //No queremos que muestre el campo ID.
-    private String nombre;
-    private int edad;
+    @Getter @Setter private String nombre;
+    @Getter @Setter private int edad;
 
 }
