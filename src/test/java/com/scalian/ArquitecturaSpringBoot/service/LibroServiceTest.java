@@ -16,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import com.scalian.ArquitecturaSpringBoot.kafka.LibroEventProducer;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,6 +24,9 @@ class LibroServiceTest {
 
     @Mock
     private LibroRepository libroRepository;
+
+    @Mock
+    private LibroEventProducer producer;
 
     @InjectMocks
     private LibroService libroService;
@@ -43,6 +47,11 @@ class LibroServiceTest {
         assertEquals("El Señor del Carajillo", resultado.getTitulo());
 
         verify(libroRepository, times(1)).save(libroCaptor.capture());
+
+        verify(producer, times(1)).sendLibroEvent(
+                eq(libroGuardado),
+                eq("CREATED")
+        );
 
         assertNull(libroCaptor.getValue().getId());
         assertEquals("Trolkien", libroCaptor.getValue().getAutor());

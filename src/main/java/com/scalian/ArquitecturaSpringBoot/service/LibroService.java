@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.scalian.ArquitecturaSpringBoot.kafka.LibroEventProducer;
+
 @Service
 @AllArgsConstructor
 public class LibroService {
@@ -27,6 +29,7 @@ public class LibroService {
      */
 
     private final LibroRepository libroRepository;
+    private final LibroEventProducer producer;
 
     /**
      * Crear un libro
@@ -40,7 +43,12 @@ public class LibroService {
         if (libroDTO.getPaginas() == null || libroDTO.getPaginas() < 1)
             throw new IllegalArgumentException("El libro debe tener al menos 1 página");
         Libro libro = new Libro(null, libroDTO.getTitulo(), libroDTO.getAutor(), libroDTO.getPaginas());
-        return libroRepository.save(libro);
+
+        Libro libroGuardado = libroRepository.save(libro);
+
+        producer.sendLibroEvent(libroGuardado, "CREATED");
+
+        return libroGuardado;
     }
 
 //    /**
