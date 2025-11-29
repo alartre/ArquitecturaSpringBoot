@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Enviar Mensaje a Kafka</title>
+</head>
+<body>
+
+<h1>Enviar mensaje a Kafka</h1>
+
+<label for="mensaje">Escribe tu mensaje:</label>
+<br>
+<input type="text" id="mensaje" placeholder="Escribe algo aquí..." style="width: 300px; padding: 5px;">
+<br><br>
+
+<button onclick="enviarMensaje()">Enviar POST</button>
+
+<p id="resultado"></p>
+
+<script>
+    function enviarMensaje() {
+        const texto = document.getElementById("mensaje").value;
+
+        if (!texto.trim()) {
+            document.getElementById("resultado").innerText = "El mensaje no puede estar vacío.";
+            return;
+        }
+
+        // Codificar el texto para incluirlo en la URL
+        const mensajeCodificado = encodeURIComponent(texto);
+
+        fetch("http://localhost:8085/kafka/publish?message=" + mensajeCodificado, {
+            method: "POST"
+        })
+        .then(response => {
+            if (response.ok) {
+                document.getElementById("resultado").innerText = "Mensaje enviado correctamente.";
+            } else {
+                document.getElementById("resultado").innerText =
+                    "Error al enviar mensaje. Código HTTP: " + response.status;
+            }
+        })
+        .catch(error => {
+            document.getElementById("resultado").innerText = "Error: " + error;
+        });
+    }
+</script>
+
+</body>
+</html>
