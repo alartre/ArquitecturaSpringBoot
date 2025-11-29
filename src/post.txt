@@ -1,0 +1,2 @@
+http://localhost:8085/kafka/publish?message=HolaKafka
+curl -X POST "http://localhost:8085/kafka/publish?message=Hola%20desde%20Spring%20Boot"
